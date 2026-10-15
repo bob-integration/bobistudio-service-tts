@@ -1,0 +1,19 @@
+{
+ "service.tts.label": "Synthèse vocale",
+ "service.tts.title": "Synthèse vocale",
+ "service.tts.intro": "Optionnelle : sert l'identification vocale de la console audio (une tranche ou un bus annonce son nom en boucle). Rien n'est installé par défaut ; l'installation ajoute environ 320 Mo sur ce contrôleur seulement (les nœuds ne changent pas). Elle télécharge le moteur Kokoro et sa voix : le contrôleur doit avoir accès à Internet le temps de l'installation.",
+ "service.tts.state": "État",
+ "service.tts.size": "Place occupée",
+ "service.tts.install": "Installer",
+ "service.tts.uninstall": "Désinstaller",
+ "service.tts.st_absent": "non installée",
+ "service.tts.st_installing": "installation en cours…",
+ "service.tts.st_ready": "installée",
+ "service.tts.st_error": "échec de l'installation",
+ "service.tts.err": "Erreur :",
+ "service.tts.try_text": "Texte d'essai",
+ "service.tts.try_default": "Tranche trois. Invité plateau.",
+ "service.tts.lang": "Langue",
+ "service.tts.try": "Écouter",
+ "service.tts.licence": "Moteur Kokoro-82M (poids Apache-2.0). Voix française : enregistrements SIWIS (CC-BY 4.0) ; voix anglaise : af_heart. Le contrôleur de secours (HA) a besoin de sa propre installation."
+}

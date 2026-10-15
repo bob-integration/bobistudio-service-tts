@@ -1,0 +1,19 @@
+{
+ "service.tts.label": "Speech synthesis",
+ "service.tts.title": "Speech synthesis",
+ "service.tts.intro": "Optional: used by the audio console's voice ident (a strip or a bus announces its name in a loop). Nothing is installed by default; installing adds about 320 MB on this controller only (nodes are unchanged). It downloads the Kokoro engine and its voice: the controller needs Internet access while installing.",
+ "service.tts.state": "State",
+ "service.tts.size": "Disk used",
+ "service.tts.install": "Install",
+ "service.tts.uninstall": "Uninstall",
+ "service.tts.st_absent": "not installed",
+ "service.tts.st_installing": "installing…",
+ "service.tts.st_ready": "installed",
+ "service.tts.st_error": "installation failed",
+ "service.tts.err": "Error:",
+ "service.tts.try_text": "Test text",
+ "service.tts.try_default": "Strip three. Studio guest.",
+ "service.tts.lang": "Language",
+ "service.tts.try": "Listen",
+ "service.tts.licence": "Kokoro-82M engine (Apache-2.0 weights). French voice: SIWIS recordings (CC-BY 4.0); English voice: af_heart. The standby controller (HA) needs its own installation."
+}

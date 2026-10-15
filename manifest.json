@@ -1,0 +1,11 @@
+{
+  "id": "tts",
+  "label": "Synthèse vocale",
+  "nav_tab": "tts",
+  "tab_template": "tts/settings_tab.html",
+  "version": "0.1.0",
+  "order": 9,
+  "description": "Synthèse vocale OPTIONNELLE, installée à la demande sur le contrôleur (Kokoro, voix française et anglaise) : sert l'identification vocale de la console audio (une tranche ou un bus annonce son nom en boucle). Rien n'est installé par défaut, rien n'est ajouté aux images des nœuds.",
+  "settings_keys": {},
+  "requires": {"core_min": "0.9.2"}
+}

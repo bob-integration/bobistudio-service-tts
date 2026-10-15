@@ -1,0 +1,58 @@
+<div id="set-tab-tts" class="set-tab-content" style="display:none">
+    <h2>{{ _('service.tts.title') }}</h2>
+    <div class="meta" style="margin-bottom:var(--space-3)">{{ _('service.tts.intro') }}</div>
+    <div class="form">
+        <div class="row" style="align-items:center">
+            <div class="field"><label>{{ _('service.tts.state') }}</label><div id="tts_state" class="meta">—</div></div>
+            <div class="field"><label>{{ _('service.tts.size') }}</label><div id="tts_size" class="meta">—</div></div>
+            <button class="btn btn-green" id="tts_install" onclick="ttsInstall()">{{ _('service.tts.install') }}</button>
+            <button class="btn btn-red" id="tts_uninstall" onclick="ttsUninstall()" style="display:none">{{ _('service.tts.uninstall') }}</button>
+        </div>
+        <div id="tts_error" class="meta" style="margin-top:var(--space-2); color: var(--status-stopped-fg)"></div>
+        <div class="row" id="tts_try" style="align-items:flex-end; margin-top:var(--space-3); display:none">
+            <div class="field" style="min-width:320px"><label>{{ _('service.tts.try_text') }}</label>
+                <input type="text" id="tts_text" value="{{ _('service.tts.try_default') }}" maxlength="200"></div>
+            <div class="field"><label>{{ _('service.tts.lang') }}</label>
+                <select id="tts_lang"><option value="fr">Français</option><option value="en">English</option></select></div>
+            <button class="btn" onclick="ttsTry()">{{ _('service.tts.try') }}</button>
+            <audio id="tts_audio" controls style="height:36px"></audio>
+        </div>
+        <div class="meta" style="margin-top:var(--space-3)">{{ _('service.tts.licence') }}</div>
+    </div>
+<script>
+(function () {
+  const T = (k) => window.t('service.tts.' + k);
+  let poll = null;
+  function paint(s) {
+    const st = document.getElementById('tts_state');
+    if (!st) return;
+    st.textContent = T('st_' + s.state) + (s.state === 'installing' && s.step ? ' · ' + s.step : '');
+    document.getElementById('tts_size').textContent = s.size_mb ? s.size_mb + ' Mo' : '—';
+    document.getElementById('tts_install').style.display = s.state === 'ready' ? 'none' : '';
+    document.getElementById('tts_install').disabled = s.state === 'installing';
+    document.getElementById('tts_uninstall').style.display = s.state === 'ready' ? '' : 'none';
+    document.getElementById('tts_try').style.display = s.state === 'ready' ? '' : 'none';
+    document.getElementById('tts_error').textContent = s.error ? T('err') + ' ' + s.error : '';
+    if (s.state === 'installing' && !poll) poll = setInterval(refresh, 2000);
+    if (s.state !== 'installing' && poll) { clearInterval(poll); poll = null; }
+  }
+  async function refresh() {
+    try { const r = await fetch('/api/tts/status'); if (r.ok) paint(await r.json()); } catch (e) { /* retried */ }
+  }
+  window.ttsInstall = async function () {
+    const r = await fetch('/api/tts/install', { method: 'POST' }); if (r.ok) paint(await r.json());
+  };
+  window.ttsUninstall = async function () {
+    const r = await fetch('/api/tts/uninstall', { method: 'POST' }); if (r.ok) paint(await r.json());
+  };
+  window.ttsTry = async function () {
+    const r = await fetch('/api/tts/say.wav', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: document.getElementById('tts_text').value, lang: document.getElementById('tts_lang').value }) });
+    if (!r.ok) { document.getElementById('tts_error').textContent = T('err') + ' ' + r.status; return; }
+    const a = document.getElementById('tts_audio');
+    a.src = URL.createObjectURL(await r.blob()); a.play();
+  };
+  refresh();
+})();
+</script>
+</div>
