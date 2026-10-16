@@ -3,8 +3,9 @@
   "published_at": "2026-10-15",
   "changes": {
     "Première version (0.1.0)": [
-      "Synthèse vocale optionnelle, installée à la demande (Réglages → Synthèse vocale → Installer) : un environnement Python à part et le modèle Kokoro (poids Apache-2.0), fichiers vérifiés par empreinte SHA-256. Environ 200 Mo, sur le contrôleur seulement ; « Désinstaller » efface tout.",
-      "Voix française ff_siwis (enregistrements SIWIS, CC-BY 4.0) et anglaise af_heart. Les voix Piper françaises ont été écartées : licence (affinées depuis des données de recherche ou non commerciales) ou intelligibilité (vérifiée par reconnaissance vocale).",
+      "Synthèse vocale optionnelle, installée à la demande (Réglages → Synthèse vocale → Installer) : un environnement Python à part et le modèle Kokoro (poids Apache-2.0), fichiers vérifiés par empreinte SHA-256. Environ 370 Mo, sur le contrôleur seulement ; « Désinstaller » efface tout.",
+      "Voix au choix par langue, lues dans le modèle (une française, ff_siwis — enregistrements SIWIS, CC-BY 4.0 ; 28 anglaises, af_heart par défaut). Les voix Piper françaises ont été écartées : licence (affinées depuis des données de recherche ou non commerciales) ou intelligibilité (vérifiée par reconnaissance vocale).",
+      "Hors ligne : un contrôleur installé exporte un paquet unique (paquets Python, modèle, empreintes, ~170 Mo) ; un contrôleur isolé l'installe sans réseau — même Python et même architecture exigés, chaque fichier vérifié, chemins piégés refusés.",
       "Synthèse dans un sous-processus en priorité basse, mise en cache par (voix, texte) ; écoute d'essai depuis l'onglet."
     ]
   }

@@ -1,7 +1,7 @@
 {
  "service.tts.label": "Speech synthesis",
  "service.tts.title": "Speech synthesis",
- "service.tts.intro": "Optional: used by the audio console's voice ident (a strip or a bus announces its name in a loop). Nothing is installed by default; installing adds about 320 MB on this controller only (nodes are unchanged). It downloads the Kokoro engine and its voice: the controller needs Internet access while installing.",
+ "service.tts.intro": "Optional: used by the audio console's voice ident (a strip or a bus announces its name in a loop). Nothing is installed by default; installing adds about 370 MB on this controller only (nodes are unchanged). It downloads the Kokoro engine and its voice: the controller needs Internet access while installing.",
  "service.tts.state": "State",
  "service.tts.size": "Disk used",
  "service.tts.install": "Install",
@@ -15,5 +15,18 @@
  "service.tts.try_default": "Strip three. Studio guest.",
  "service.tts.lang": "Language",
  "service.tts.try": "Listen",
- "service.tts.licence": "Kokoro-82M engine (Apache-2.0 weights). French voice: SIWIS recordings (CC-BY 4.0); English voice: af_heart. The standby controller (HA) needs its own installation."
+ "service.tts.licence": "Kokoro-82M engine (Apache-2.0 weights). French voice: SIWIS recordings (CC-BY 4.0); English voice: af_heart. The standby controller (HA) needs its own installation.",
+ "service.tts.voice_fr": "French voice",
+ "service.tts.voice_en": "English voice",
+ "service.tts.export": "Export the offline package",
+ "service.tts.import": "Install from an offline package",
+ "service.tts.import_btn": "Install the package",
+ "service.tts.uploading": "uploading the package…",
+ "service.tts.offline_help": "Without Internet: on a controller where speech synthesis is installed, « Export the offline package » produces a single file (engine, Python packages, model). Load it here on the isolated controller: it must have the same Python version and the same architecture.",
+ "service.tts.pkg_bad_package": "unreadable package",
+ "service.tts.pkg_bad_format": "unknown package format",
+ "service.tts.pkg_incompatible": "package made for another Python or another architecture",
+ "service.tts.pkg_checksum": "invalid checksum",
+ "service.tts.pkg_busy": "installation already running",
+ "service.tts.pkg_no_file": "no file chosen"
 }

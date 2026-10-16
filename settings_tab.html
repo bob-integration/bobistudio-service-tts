@@ -9,6 +9,17 @@
             <button class="btn btn-red" id="tts_uninstall" onclick="ttsUninstall()" style="display:none">{{ _('service.tts.uninstall') }}</button>
         </div>
         <div id="tts_error" class="meta" style="margin-top:var(--space-2); color: var(--status-stopped-fg)"></div>
+        <div class="row" id="tts_voices" style="align-items:flex-end; margin-top:var(--space-3); display:none">
+            <div class="field"><label>{{ _('service.tts.voice_fr') }}</label><select id="tts_voice_fr" onchange="ttsVoice('fr')"></select></div>
+            <div class="field"><label>{{ _('service.tts.voice_en') }}</label><select id="tts_voice_en" onchange="ttsVoice('en')"></select></div>
+        </div>
+        <div class="row" style="align-items:flex-end; margin-top:var(--space-3)">
+            <a class="btn" id="tts_export" href="/api/tts/package" style="display:none">{{ _('service.tts.export') }}</a>
+            <div class="field" id="tts_import_box"><label>{{ _('service.tts.import') }}</label>
+                <input type="file" id="tts_pkg" accept=".tar"></div>
+            <button class="btn" id="tts_import" onclick="ttsImport()">{{ _('service.tts.import_btn') }}</button>
+        </div>
+        <div class="meta">{{ _('service.tts.offline_help') }}</div>
         <div class="row" id="tts_try" style="align-items:flex-end; margin-top:var(--space-3); display:none">
             <div class="field" style="min-width:320px"><label>{{ _('service.tts.try_text') }}</label>
                 <input type="text" id="tts_text" value="{{ _('service.tts.try_default') }}" maxlength="200"></div>
@@ -33,6 +44,18 @@
     document.getElementById('tts_uninstall').style.display = s.state === 'ready' ? '' : 'none';
     document.getElementById('tts_try').style.display = s.state === 'ready' ? '' : 'none';
     document.getElementById('tts_error').textContent = s.error ? T('err') + ' ' + s.error : '';
+    document.getElementById('tts_export').style.display = s.exportable ? '' : 'none';
+    document.getElementById('tts_import_box').style.display = s.state === 'ready' || s.state === 'installing' ? 'none' : '';
+    document.getElementById('tts_import').style.display = s.state === 'ready' || s.state === 'installing' ? 'none' : '';
+    document.getElementById('tts_voices').style.display = s.state === 'ready' ? '' : 'none';
+    ['fr', 'en'].forEach(function (lg) {
+      const sel = document.getElementById('tts_voice_' + lg), list = (s.available || {})[lg] || [];
+      if (sel.dataset.k !== list.join(',')) {
+        sel.dataset.k = list.join(',');
+        sel.innerHTML = list.map(function (v) { return '<option value="' + v + '">' + v + '</option>'; }).join('');
+      }
+      if (s.voices && s.voices[lg]) sel.value = s.voices[lg];
+    });
     if (s.state === 'installing' && !poll) poll = setInterval(refresh, 2000);
     if (s.state !== 'installing' && poll) { clearInterval(poll); poll = null; }
   }
@@ -44,6 +67,21 @@
   };
   window.ttsUninstall = async function () {
     const r = await fetch('/api/tts/uninstall', { method: 'POST' }); if (r.ok) paint(await r.json());
+  };
+  window.ttsVoice = async function (lg) {
+    const r = await fetch('/api/tts/voice', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lang: lg, voice: document.getElementById('tts_voice_' + lg).value }) });
+    if (r.ok) paint(await r.json());
+  };
+  window.ttsImport = async function () {
+    const f = document.getElementById('tts_pkg').files[0];
+    if (!f) return;
+    const fd = new FormData(); fd.append('pkg', f);
+    document.getElementById('tts_state').textContent = T('uploading');
+    const r = await fetch('/api/tts/package', { method: 'POST', body: fd });
+    const b = await r.json().catch(function () { return {}; });
+    if (!r.ok) { document.getElementById('tts_error').textContent = T('err') + ' ' + (T('pkg_' + String(b.error || '').split(':')[0]) || b.error) + (String(b.error || '').indexOf(':') > 0 ? ' (' + String(b.error).split(':').slice(1).join(':') + ')' : ''); refresh(); return; }
+    paint(b);
   };
   window.ttsTry = async function () {
     const r = await fetch('/api/tts/say.wav', { method: 'POST', headers: { 'Content-Type': 'application/json' },

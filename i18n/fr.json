@@ -1,7 +1,7 @@
 {
  "service.tts.label": "Synthèse vocale",
  "service.tts.title": "Synthèse vocale",
- "service.tts.intro": "Optionnelle : sert l'identification vocale de la console audio (une tranche ou un bus annonce son nom en boucle). Rien n'est installé par défaut ; l'installation ajoute environ 320 Mo sur ce contrôleur seulement (les nœuds ne changent pas). Elle télécharge le moteur Kokoro et sa voix : le contrôleur doit avoir accès à Internet le temps de l'installation.",
+ "service.tts.intro": "Optionnelle : sert l'identification vocale de la console audio (une tranche ou un bus annonce son nom en boucle). Rien n'est installé par défaut ; l'installation ajoute environ 370 Mo sur ce contrôleur seulement (les nœuds ne changent pas). Elle télécharge le moteur Kokoro et sa voix : le contrôleur doit avoir accès à Internet le temps de l'installation.",
  "service.tts.state": "État",
  "service.tts.size": "Place occupée",
  "service.tts.install": "Installer",
@@ -15,5 +15,18 @@
  "service.tts.try_default": "Tranche trois. Invité plateau.",
  "service.tts.lang": "Langue",
  "service.tts.try": "Écouter",
- "service.tts.licence": "Moteur Kokoro-82M (poids Apache-2.0). Voix française : enregistrements SIWIS (CC-BY 4.0) ; voix anglaise : af_heart. Le contrôleur de secours (HA) a besoin de sa propre installation."
+ "service.tts.licence": "Moteur Kokoro-82M (poids Apache-2.0). Voix française : enregistrements SIWIS (CC-BY 4.0) ; voix anglaise : af_heart. Le contrôleur de secours (HA) a besoin de sa propre installation.",
+ "service.tts.voice_fr": "Voix française",
+ "service.tts.voice_en": "Voix anglaise",
+ "service.tts.export": "Exporter le paquet hors ligne",
+ "service.tts.import": "Installer depuis un paquet hors ligne",
+ "service.tts.import_btn": "Installer le paquet",
+ "service.tts.uploading": "envoi du paquet…",
+ "service.tts.offline_help": "Sans Internet : sur un contrôleur où la synthèse est installée, « Exporter le paquet hors ligne » produit un fichier unique (moteur, paquets Python, modèle). Chargez-le ici sur le contrôleur isolé : il doit avoir la même version de Python et la même architecture.",
+ "service.tts.pkg_bad_package": "paquet illisible",
+ "service.tts.pkg_bad_format": "format de paquet inconnu",
+ "service.tts.pkg_incompatible": "paquet fait pour un autre Python ou une autre architecture",
+ "service.tts.pkg_checksum": "empreinte invalide",
+ "service.tts.pkg_busy": "installation déjà en cours",
+ "service.tts.pkg_no_file": "aucun fichier choisi"
 }
