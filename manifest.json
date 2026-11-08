@@ -1,6 +1,7 @@
 {
   "id": "tts",
   "label": "Synthèse vocale",
+  "help": {"category": "audio"},
   "nav_tab": "tts",
   "tab_template": "tts/settings_tab.html",
   "version": "0.1.0",
